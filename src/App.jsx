@@ -1,77 +1,73 @@
-
 import { useState } from "react";
 
 function App() {
-
   const [count, setCount] = useState(0);
-  const [show, setShow] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+
+  function handleToggle() {
+    setShowDetails(!showDetails);
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
-
-      <h1 className="text-3xl font-bold text-center mb-8">
-        My Widgets Dashboard
+      <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
+        Counter & Toggle Widgets Dashboard
       </h1>
+      <p className="text-center text-gray-500 mb-10">
+        Practice with useState, event handling and conditional rendering
+      </p>
 
-      <div className="flex justify-center gap-6 flex-wrap">
+      <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Counter widget */}
+        <div className="bg-white p-6 rounded-2xl shadow-md text-center">
+          <h2 className="text-xl font-bold text-gray-800 mb-5">Counter</h2>
 
-        {/* Counter Widget */}
+          <p className="text-5xl font-bold text-blue-600 mb-6">{count}</p>
 
-        <div className="bg-white p-6 rounded-xl shadow-md w-64 text-center">
-
-          <h2 className="text-xl font-bold mb-4">
-            Counter
-          </h2>
-
-          <h1 className="text-4xl font-bold mb-5">
-            {count}
-          </h1>
-
-          <div className="flex justify-center gap-4">
-
+          <div className="flex justify-center gap-3">
             <button
               onClick={() => setCount(count - 1)}
-              className="bg-red-500 text-white px-5 py-2 rounded-lg"
+              className="bg-red-500 text-white px-6 py-2 rounded-lg hover:bg-red-600"
             >
               -
             </button>
-
             <button
               onClick={() => setCount(count + 1)}
-              className="bg-blue-500 text-white px-5 py-2 rounded-lg"
+              className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
             >
               +
             </button>
-
           </div>
 
+          <button
+            onClick={() => setCount(0)}
+            className="mt-5 text-sm text-gray-500 hover:text-gray-800"
+          >
+            Reset
+          </button>
         </div>
 
-        {/* Toggle Widget */}
-
-        <div className="bg-white p-6 rounded-xl shadow-md w-64 text-center">
-
-          <h2 className="text-xl font-bold mb-4">
-            Toggle
-          </h2>
+        {/* Show / hide toggle widget */}
+        <div className="bg-white p-6 rounded-2xl shadow-md text-center">
+          <h2 className="text-xl font-bold text-gray-800 mb-5">Show / Hide</h2>
 
           <button
-            onClick={() => setShow(!show)}
-            className="bg-green-500 text-white px-5 py-2 rounded-lg"
+            onClick={ handleToggle}
+            className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700"
           >
-            {show ? "Hide" : "Show"}
+            {showDetails ? "Hide Details" : "Show Details"}
           </button>
 
-          {show && (
-            <p className="mt-4 text-gray-700">
-              Hello Mohid!
-            </p>
+          {showDetails && (
+            <div className="mt-6 bg-green-50 p-4 rounded-lg">
+              <h3 className="text-lg font-bold text-green-700">Hello Mohid!</h3>
+              <p className="text-gray-600 mt-2">
+                The state changed, so React re-rendered this box.
+              </p>
+            </div>
           )}
-
         </div>
-
       </div>
-
     </div>
   );
 }
