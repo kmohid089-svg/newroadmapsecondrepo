@@ -9,8 +9,9 @@ function App() {
   function handleIncrease() {
     setCount(count + 1);
     if (count >= 10) {
-   alert ("Ho Gaya Bhai 🎉")
-
+    alert ("count is greater than 10")  
+    setCount(10)   
+   
     }
   }
 
@@ -20,7 +21,7 @@ function handleDecrease() {
   if (count > 0) {
     setCount(count - 0);
   } else{
-    alert ("Ho gaya tara bi")
+    alert ("count is less than 0")
   }
 }
 
